@@ -17,7 +17,7 @@ if (checkboxTerms) {
       errorDiv.textContent = "";
       errorDiv.classList.remove("visible");
     } else {
-      errorDiv.textContent = "Bitte akzeptiere die Privacy Policy.";
+      errorDiv.textContent = "Bitte bestätige dein Mindestalter und die Datenschutzerklärung.";
       errorDiv.classList.add("visible");
     }
   });
@@ -218,7 +218,7 @@ function validateFormElements(input) {
     case "terms":
       const errorDiv = document.getElementById("checkbox-error");
       if (!value) {
-        errorDiv.textContent = "Bitte akzeptiere die Privacy Policy.";
+        errorDiv.textContent ="Bitte bestätige dein Mindestalter und die Datenschutzerklärung.";
         errorDiv.classList.add("visible");
         return false;
       } else {

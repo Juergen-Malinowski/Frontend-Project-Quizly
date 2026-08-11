@@ -22,7 +22,12 @@
       type="image/x-icon"
     />
   </head>
-  <body onload="initHeader(); init()">
+  <body
+    onload="
+      initHeader();
+      init();
+    "
+  >
     <header>
       <div id="header" class="z_5"></div>
     </header>
@@ -51,7 +56,13 @@
                   alt="image of a pen"
                   id="pen"
                 />
-                <input class="input" type="text" id="headline" />
+                <input
+                  class="input"
+                  type="text"
+                  id="headline"
+                  aria-label="Quiz headline"
+                  placeholder="Quiz headline"
+                />
               </div>
               <h2>Description</h2>
               <div class="input-wrapper wrapable">
@@ -61,14 +72,34 @@
                   alt="a pen"
                   id="hook"
                 />
-                <textarea id="description" rows="10"></textarea>
+                <textarea
+                  id="description"
+                  rows="10"
+                  aria-label="Quiz description"
+                  placeholder="Quiz description"
+                ></textarea>
                 <button class="btn btn-quiz" onclick="goToQuiz()">
                   Go to quiz
                 </button>
               </div>
             </div>
+            <div
+              id="video-consent"
+              class="video-consent d_flex_cc_ac flex_dir_col"
+            >
+              <p>
+                The YouTube video is not loaded automatically. By clicking the
+                button, you consent to loading the YouTube player and to data
+                being transmitted to YouTube and Google.
+              </p>
+              <button class="btn btn-quiz" onclick="loadYouTubeVideo()">
+                Agree and load YouTube video
+              </button>
+            </div>
+
             <iframe
               id="iFrame-video"
+              class="d_none"
               src=""
               title="YouTube video"
               allowfullscreen
@@ -78,8 +109,8 @@
       </div>
     </main>
     <footer class="footer cu_po z-6 pos_abs">
-      <a href="./legalnotice.html">Legal notice</a>
-      <a href="./privacy.html">Privacy policy</a>
+      <a href="./legalnotice.html">Legal Notice</a>
+      <a href="./privacy.html">Privacy Policy</a>
     </footer>
   </body>
 </html>

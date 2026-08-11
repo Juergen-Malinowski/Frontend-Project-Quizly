@@ -12,7 +12,6 @@ async function init() {
   if (!CURRENTQUIZ) return;
   headlineInput.value = CURRENTQUIZ.title;
   descriptionInput.value = CURRENTQUIZ.description;
-  iFrame.src = getEmbededURL(CURRENTQUIZ.video_url);
   QUIZZES = await loadQuizzes();
   await renderPreviousQuizzes();
   setupEventListeners();
@@ -84,9 +83,18 @@ function isOlderThan7Days(dateString) {
 function getEmbededURL(url) {
   const match = url.match(/v=([^&]+)/);
   if (match) {
-    return `https://www.youtube.com/embed/${match[1]}`;
+    return `https://www.youtube-nocookie.com/embed/${match[1]}`;
   }
-  return `https://placehold.co/450x250?text=Video+not+found`;
+  return "";
+}
+
+function loadYouTubeVideo() {
+  const embedUrl = getEmbededURL(CURRENTQUIZ.video_url);
+  if (!embedUrl) return;
+
+  iFrame.src = embedUrl;
+  iFrame.classList.remove("d_none");
+  document.getElementById("video-consent").classList.add("d_none");
 }
 
 /**

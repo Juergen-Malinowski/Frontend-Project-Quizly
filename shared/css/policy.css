@@ -1,20 +1,29 @@
 .main-privacy {
   width: 100%;
-  height: calc(100vh - 200px);
+  min-height: calc(100vh - 200px);
   z-index: 0;
   margin: auto;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: start;
-  justify-content: center;
+  justify-content: flex-start;
   max-width: 1440px;
 }
 
 .main-privacy h2,
+.main-privacy h3 {
+  color: var(--text-color-bluelight);
+  font-family: "Kantumruy Pro", sans-serif;
+}
+
 .main-privacy p {
   color: var(--text-color-bluelight);
   font-family: "Kantumruy Pro", sans-serif;
+}
+
+.main-privacy a,
+.main-privacy a:visited {
+  color: var(--text-color-bluelight);
 }
 
 .background-objects {
@@ -51,7 +60,7 @@
 
 .background-wave img {
   position: absolute;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   top: 0;
   left: 0;
