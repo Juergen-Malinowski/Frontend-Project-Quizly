@@ -1,10 +1,14 @@
 # Quizly Frontend
 
-![Quizzy Logo](/assets/icons/logoheader.png)
+![Quizly Logo](/assets/icons/logoheader.png)
 
 ## Project Overview
 
 Quizly is an interactive quiz application that allows users to create, take, and manage quizzes. The application features a modern UI with a dark theme and green accents, providing an engaging user experience.
+
+### Deployment Notice
+
+> **The deployed portfolio demo is currently unable to generate new quizzes from YouTube URLs.** YouTube rejects requests originating from the Hetzner server IP through its automated bot-protection mechanism, preventing the backend from retrieving the video audio via `yt-dlp`. The complete quiz generation pipeline has been successfully tested in the local development environment.
 
 ## Features
 
@@ -17,10 +21,11 @@ Quizly is an interactive quiz application that allows users to create, take, and
 ## Requirements
 
 - The backend must support **JWT authentication** with **HttpOnly cookies**. This means:
-    - The login response must set the JWT access token as an HttpOnly cookie.
-    - Requests to protected routes must be authenticated via this cookie.
-    - The frontend must not have direct access to the token (e.g., no localStorage or Authorization header).
-    - Make sure your backend correctly allows cross-origin requests (CORS) for the local frontend.
+- The login response must set the JWT access token as an HttpOnly cookie.
+- Requests to protected routes must be authenticated via this cookie.
+- The frontend must not have direct access to the token (e.g., no localStorage or Authorization header).
+- Make sure your backend correctly allows cross-origin requests (CORS) for the local frontend.
+
 ---
 
 ## Project Structure
@@ -70,4 +75,3 @@ Quizzy_frontend/
 2. Ensure you have the backend API running at http://127.0.0.1:8000
 3. Open the project in a web server (e.g., Live Server in VS Code)
 4. Navigate to the index.html file to start the application
-
